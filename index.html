@@ -477,16 +477,104 @@ form{padding:clamp(20px,4vw,34px);border-radius:clamp(20px,4vw,26px);border:1px 
   .btn.fx-mag{transition:transform .3s var(--ease),box-shadow .3s var(--ease),translate .5s var(--ease)}
   
   /* карточки проектов: раскрытие и стопка */
-  html.fx .proj.rv{transition:opacity .9s var(--ease),transform .9s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+  html.fx .proj.rv{transition:opacity .9s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}html.fx .proj.rv:not(.in){transform:none}
   html.fx .proj-vis{clip-path:inset(14% 9% 14% 9% round clamp(16px,3vw,22px));transition:clip-path 1.3s var(--ease),transform .5s var(--ease)}
   html.fx .proj.in .proj-vis{clip-path:inset(0 round clamp(16px,3vw,22px))}
-  html.fx .proj .mock{scale:1.3;transition:scale 1.5s var(--ease),translate .5s var(--ease)}
+  html.fx .proj .mock{scale:1.3;transition:scale 1.5s var(--ease)}
   html.fx .proj.in .mock{scale:1}
   @media (min-width:1041px) and (min-height:720px){
     html.fx .proj{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);background:var(--ink-grad),var(--bg);transform-origin:50% 0}
   }
   .ticker{will-change:transform}
   .bigmark{will-change:transform}
+  
+  /* ===== 3D-композиция вместо сферы: три слоя системы ===== */
+  html.fx #orb,html.fx #orb-hint{display:none}
+  .fxs{position:absolute;inset:0;perspective:1400px;display:grid;place-items:center}
+  .fxs-r{position:relative;width:64%;aspect-ratio:1.28;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg)}
+  .fxs-r::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:210px;margin:-105px 0 0 -1px;background:linear-gradient(transparent,var(--txt),transparent);transform:rotateX(90deg);opacity:.6}
+  .fxs-p{position:absolute;inset:0;border-radius:18px;border:1px solid var(--line-hi);background:var(--fill-3);color:var(--txt);overflow:hidden;display:grid;place-items:center;
+    box-shadow:0 40px 70px var(--shadow-hi),inset 0 1px 0 var(--line-hi)}
+  .fxs-p svg{width:78%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .fxs-p::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,var(--glass-2) 50%,transparent 70%);transform:translateX(-100%);animation:fxsw 5.5s ease-in-out infinite}
+  .fxs-p:nth-child(2)::before{animation-delay:.5s}.fxs-p:nth-child(3)::before{animation-delay:1s}
+  @keyframes fxsw{55%,100%{transform:translateX(100%)}}
+  
+  /* точки-навигация по секциям */
+  .fxd-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:90;display:none;flex-direction:column;gap:14px;mix-blend-mode:difference}
+  @media (min-width:1100px){html.fx-go .fxd-nav{display:flex}}
+  .fxd-nav a{position:relative;display:block;width:8px;height:8px;border-radius:50%;border:1.5px solid #fff;transition:.4s var(--ease)}
+  .fxd-nav a::before{content:"";position:absolute;inset:-7px}
+  .fxd-nav a.on{background:#fff;transform:scale(1.6)}
+  
+  @media (hover:hover) and (pointer:fine){
+  /* карточки проектов: глубина слоями */
+  html.fx .proj{transform-style:preserve-3d}
+  html.fx .proj-body{transform-style:preserve-3d}
+  html.fx .proj>.proj-vis{translate:0 0 44px}
+  html.fx .proj-meta{translate:0 0 18px}
+  html.fx .proj-body h3,html.fx .proj-body>p{translate:0 0 30px}
+  html.fx .proj-sub{translate:0 0 22px}
+  html.fx .proj-actions{translate:0 0 46px}
+  html.fx .proj-quote{translate:0 0 24px}
+  html.fx .proj::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dk,0);pointer-events:none;translate:0 0 60px;z-index:3}
+  }
+  
+  /* фикс: в светлой теме фон под шапкой был тёмным, и логотип не было видно */
+  html[data-theme="light"] body{background:#f2f2f4}
+  
+  /* детальная 3D-сцена */
+  .fxs{touch-action:pan-y;cursor:grab}
+  .fxs:active{cursor:grabbing}
+  .fxs-r{width:66%}
+  .fxs-r::before{content:"";position:absolute;inset:-40%;translate:0 0 -110px;
+    background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+  .fxs-p svg .f{fill:currentColor;fill-opacity:.08}
+  .fxs-p svg .g{fill:currentColor;fill-opacity:.16}
+  .fxs-p svg .a{fill:currentColor;fill-opacity:.85;stroke:none}
+  .fxs-p svg .dash{stroke-dasharray:4 6;animation:dash 1.1s linear infinite}
+  .fxs-p{background:linear-gradient(145deg,var(--glass-2),var(--fill-1) 60%),var(--fill-2)}
+  .fxs-ring{position:absolute;inset:-16%;border-radius:50%;border:1px dashed var(--line-hi);translate:0 0 -20px;animation:fxsr 26s linear infinite}
+  .fxs-ring.b{inset:-30%;border:1px solid var(--line);translate:0 0 26px;animation-duration:40s;animation-direction:reverse}
+  .fxs-ring::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--txt);box-shadow:0 0 14px var(--txt)}
+  @keyframes fxsr{to{rotate:360deg}}
+  .fxs-c{position:absolute;width:clamp(38px,12%,58px);aspect-ratio:1;border-radius:14px;border:1px solid var(--line-hi);background:var(--fill-3);color:var(--txt);display:grid;place-items:center;
+    box-shadow:0 14px 30px var(--shadow-hi),inset 0 1px 0 var(--line-hi);
+    transform:rotateZ(calc(var(--rz,-34) * -1deg)) rotateX(calc(var(--rx,58) * -1deg))}
+  .fxs-c svg{width:52%;height:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  
+  /* мобильная адаптация */
+  @media (pointer:coarse){.grain{display:none}}
+  @media (max-width:600px){
+    .hero-art{max-width:min(88vw,340px)}
+    .fxs-r{width:58%}
+    .chip span{padding:12px 16px}
+    .btn{min-height:50px}
+    .fxp-n{font-size:clamp(56px,22vw,120px)}
+  }
+  
+  /* понятные подписи слоёв, Telegram, световой импульс */
+  .fxs-p svg text{font-family:'Onest',sans-serif;font-size:6.5px;font-weight:600;fill:currentColor;stroke:none}
+  .fxs-t{position:absolute;left:104%;top:50%;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line-hi);
+    background:var(--bg);color:var(--txt);font:600 13px/1 'Onest',sans-serif;white-space:nowrap;box-shadow:0 12px 28px var(--shadow-hi);transform-origin:0 50%;
+    transform:rotateZ(calc(var(--rz,-34) * -1deg)) rotateX(calc(var(--rx,58) * -1deg))}
+  .fxs-t::before{content:"";position:absolute;right:100%;top:50%;width:30px;height:1px;background:var(--line-hi)}
+  .fxs-t b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--chrome);color:var(--on-chrome);font:700 10px 'Unbounded',sans-serif}
+  .fxs-c.tg{width:clamp(50px,17%,80px);background:#2AABEE;border-color:rgba(255,255,255,.55);color:#fff;box-shadow:0 16px 36px rgba(42,171,238,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+  .fxs-c.tg svg{width:62%;fill:#fff;stroke:none}
+  .fxs-pulse{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--txt);box-shadow:0 0 18px 4px var(--txt);
+    animation:fxsz 3.4s ease-in-out infinite;transform:rotateZ(calc(var(--rz,-34) * -1deg)) rotateX(calc(var(--rx,58) * -1deg))}
+  @keyframes fxsz{0%{translate:0 0 90px;opacity:0}12%{opacity:1}88%{opacity:1}100%{translate:0 0 -90px;opacity:0}}
+  @media (max-width:600px){
+    .fxs-t{font-size:11px;padding:4px 10px 4px 4px;gap:6px}
+    .fxs-t b{min-width:20px;height:20px;font-size:9px}
+    .fxs-t::before{width:18px}
+    .fxs-r{width:52%}
+  }
+  
+  /* мягкое свечение под сценой */
+  .fxs::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(14px);pointer-events:none}
   </style>
   <script>
   (function(){
@@ -560,9 +648,45 @@ form{padding:clamp(20px,4vw,34px);border-radius:clamp(20px,4vw,26px);border:1px 
       /* подсветка карточек */
       document.querySelectorAll('.value-card,.step,.svc,.proj').forEach(function(c){c.classList.add('fx-spot')});
   
+      var sx=0,sy=0,rotor=null,plates=[],chips=[],tags=[],dYaw=0,dPit=0,vYaw=0,dragging=false,heroArt=document.querySelector('.hero-art');
+      /* после появления убираем инлайн-задержки, чтобы карточки не «ждали» при возврате */
+      var mo=new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;if(el.classList.contains('in')&&el.style.transitionDelay)setTimeout(function(){el.style.transitionDelay=''},1400)})});
+      document.querySelectorAll('.rv').forEach(function(el){mo.observe(el,{attributes:true,attributeFilter:['class']})});
+      if(heroArt){
+        var sc=document.createElement('div');sc.className='fxs';sc.setAttribute('role','img');
+        sc.setAttribute('aria-label','Три слоя системы: сайт, воронка продаж и автоматизация');
+        var P1='<svg viewBox="0 0 200 150"><path d="M10 22h180"/><circle class="a" cx="19" cy="14" r="2.2"/><circle cx="27" cy="14" r="2.2"/><circle cx="35" cy="14" r="2.2"/><rect class="f" x="58" y="9" width="84" height="10" rx="5"/><text x="100" y="16.2" text-anchor="middle">site.ru</text><path d="M152 14h10M168 14h10"/><rect class="a" x="16" y="34" width="96" height="9" rx="4.5"/><rect class="a" style="fill-opacity:.5" x="16" y="48" width="70" height="9" rx="4.5"/><rect class="g" x="16" y="64" width="86" height="3" rx="1.5"/><rect class="g" x="16" y="71" width="64" height="3" rx="1.5"/><rect class="a" x="16" y="82" width="42" height="15" rx="7.5"/><rect x="64" y="82" width="42" height="15" rx="7.5"/><rect class="f" x="120" y="32" width="70" height="66" rx="9"/><circle cx="142" cy="52" r="7"/><path d="M122 92l22-20 14 12 10-8 20 16"/><rect class="g" x="16" y="108" width="52" height="30" rx="7"/><rect class="g" x="74" y="108" width="52" height="30" rx="7"/><rect class="g" x="132" y="108" width="52" height="30" rx="7"/><circle class="a" cx="27" cy="119" r="3.5"/><circle class="a" cx="85" cy="119" r="3.5"/><circle class="a" cx="143" cy="119" r="3.5"/></svg>';
+        var P2='<svg viewBox="0 0 200 150"><path d="M10 38h8M10 72h8M10 104h8"/><path class="g" d="M24 18h152l-26 32H50z"/><path class="g" d="M50 56h100l-22 30H72z"/><path class="g" d="M72 92h56l-12 24H84z"/><path class="a" d="M86 122h28l-5 20H91z"/><path style="stroke:var(--bg)" d="M94 129l4 4 8-9"/><path class="dash" d="M100 8v134"/><circle class="a" r="2.4" cx="70" cy="10"><animate attributeName="cy" values="10;124" dur="2.8s" repeatCount="indefinite"/><animate attributeName="cx" values="70;100" dur="2.8s" repeatCount="indefinite"/></circle><circle class="a" r="2.4" cx="130" cy="10"><animate attributeName="cy" values="10;124" dur="2.8s" begin=".9s" repeatCount="indefinite"/><animate attributeName="cx" values="130;100" dur="2.8s" begin=".9s" repeatCount="indefinite"/></circle><circle class="a" r="2.4" cx="104" cy="10"><animate attributeName="cy" values="10;124" dur="2.8s" begin="1.8s" repeatCount="indefinite"/></circle><rect class="f" x="182" y="20" width="8" height="30" rx="3"/><rect class="g" x="182" y="56" width="8" height="22" rx="3"/><rect class="a" x="182" y="92" width="8" height="14" rx="3"/></svg>';
+        var P3='<svg viewBox="0 0 200 150"><rect class="g" x="12" y="14" width="48" height="32" rx="9"/><text x="36" y="33.5" text-anchor="middle" style="font-size:10px;font-weight:700">CRM</text><circle cx="164" cy="30" r="17" style="fill:#2AABEE;stroke:none"/><path style="fill:#fff;stroke:none" transform="translate(152 18)" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/><rect class="a" x="76" y="58" width="48" height="32" rx="9"/><path style="stroke:var(--bg)" d="M92 74l6 6 10-12"/><path class="dash" d="M60 30H140"/><path class="dash" d="M36 46L80 62"/><path class="dash" d="M164 46L120 62"/><rect class="f" x="12" y="106" width="84" height="24" rx="12"/><rect class="a" x="104" y="106" width="84" height="24" rx="12"/><circle class="a" cx="26" cy="118" r="4"/><path d="M38 118h40"/><path style="stroke:var(--bg)" d="M118 118h54"/></svg>';
+        var IC={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',bell:'<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4"/>'};
+        var CP=[['code',-8,-2,64],['chart',-10,74,40],['bolt',30,-14,78],['bell',72,-14,70],['tg',92,96,-8]];
+        sc.innerHTML='<div class="fxs-r"><i class="fxs-ring"></i><i class="fxs-ring b"></i>'
+          +'<div class="fxs-p">'+P1+'</div><div class="fxs-p">'+P2+'</div><div class="fxs-p">'+P3+'</div>'
+          +CP.map(function(c){return '<div class="fxs-c'+(c[0]==='tg'?' tg':'')+'" data-z="'+c[3]+'" style="left:'+c[1]+'%;top:'+c[2]+'%"><svg viewBox="0 0 24 24">'+(c[0]==='tg'?'<path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>':IC[c[0]])+'</svg></div>'}).join('')
+          +[['01','Сайт'],['02','Воронка'],['03','Автоматизация']].map(function(l){return '<div class="fxs-t"><b>'+l[0]+'</b>'+l[1]+'</div>'}).join('')
+          +'<i class="fxs-pulse"></i></div>';
+        heroArt.appendChild(sc);rotor=sc.firstChild;
+        plates=[].slice.call(rotor.querySelectorAll('.fxs-p'));chips=[].slice.call(rotor.querySelectorAll('.fxs-c'));tags=[].slice.call(rotor.querySelectorAll('.fxs-t'));
+        /* вращение рукой: мышью и пальцем */
+        var lx0=0,ly0=0,lt0=0;
+        sc.addEventListener('pointerdown',function(e){dragging=true;lx0=e.clientX;ly0=e.clientY;lt0=performance.now();vYaw=0;try{sc.setPointerCapture(e.pointerId)}catch(_){}});
+        sc.addEventListener('pointermove',function(e){
+          if(!dragging)return;
+          var n=performance.now(),dx=e.clientX-lx0,dy=e.clientY-ly0,dtt=Math.max(8,n-lt0)/1000;
+          dYaw+=dx*.45;dPit=clamp(dPit+dy*.12,-22,22);vYaw=clamp(dx*.45/dtt,-260,260)*.6+vYaw*.4;
+          lx0=e.clientX;ly0=e.clientY;lt0=n;
+        });
+        var up2=function(){dragging=false};sc.addEventListener('pointerup',up2);sc.addEventListener('pointercancel',up2);
+      }
+      var ids=['hero','value','services','work','process','faq','contact'],dots=[],dotEls=[],dnav=document.createElement('div'),act=-1;
+      dnav.className='fxd-nav';dnav.setAttribute('aria-hidden','true');
+      ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var a=document.createElement('a');a.href='#'+id;a.tabIndex=-1;dnav.appendChild(a);dots.push(a);dotEls.push(el)});
+      document.body.appendChild(dnav);
+      var overs=[].slice.call(document.querySelectorAll('.blk.over'));
       var hero=document.getElementById('hero'),hg=document.querySelector('.hero-grid'),art=document.querySelector('.hero-art'),
           tk=document.querySelector('.ticker'),bm=document.querySelector('.bigmark'),bw=document.querySelector('.bigmark-wrap'),
           cards=[].slice.call(document.querySelectorAll('.proj'));
+      var cardSt=cards.map(function(c){return {el:c,tx:0,ty:0,x:0,y:0}});
   
       var mxp=innerWidth/2,myp=innerHeight/2,rx=mxp,ry=myp,ox=0,oy=0;
       document.addEventListener('pointermove',function(e){
@@ -573,7 +697,7 @@ form{padding:clamp(20px,4vw,34px);border-radius:clamp(20px,4vw,26px);border:1px 
           H.classList.add('fx-cur-on');
           var txt=!!t.closest('input,textarea');
           dot.classList.toggle('off',txt);
-          ring.className='fxr'+(txt?' off':t.closest('a,button,label,.chip,.svc-btn')?' hv':t.closest('#orb,.proj-vis')?' big':'');
+          ring.className='fxr'+(txt?' off':t.closest('a,button,label,.chip,.svc-btn')?' hv':t.closest('#orb,.proj-vis,.fxs')?' big':'');
         }
         var s=t.closest&&t.closest('.fx-spot');
         if(s){var r=s.getBoundingClientRect();s.style.setProperty('--cx',(e.clientX-r.left)+'px');s.style.setProperty('--cy',(e.clientY-r.top)+'px')}
@@ -590,15 +714,14 @@ form{padding:clamp(20px,4vw,34px);border-radius:clamp(20px,4vw,26px);border:1px 
           });
           b.addEventListener('pointerleave',function(){b.style.translate=''});
         });
-        /* наклон витрины проекта */
-        document.querySelectorAll('.proj-vis').forEach(function(v){
-          var mk=v.querySelector('.mock');
-          v.addEventListener('pointermove',function(e){
-            var r=v.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-            v.style.transform='perspective(900px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg)';
-            if(mk)mk.style.translate=(px*22)+'px '+(py*18)+'px';
+        /* 3D-наклон карточек проектов */
+        cardSt.forEach(function(st){
+          var c=st.el,mk=c.querySelector('.proj-vis .mock');
+          c.addEventListener('pointermove',function(e){
+            var r=c.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width-.5;st.ty=(e.clientY-r.top)/r.height-.5;
+            if(mk)mk.style.translate=(st.tx*26)+'px '+(st.ty*20)+'px';
           });
-          v.addEventListener('pointerleave',function(){v.style.transform='';if(mk)mk.style.translate=''});
+          c.addEventListener('pointerleave',function(){st.tx=st.ty=0;if(mk)mk.style.translate=''});
         });
       }
   
@@ -656,11 +779,46 @@ form{padding:clamp(20px,4vw,34px);border-radius:clamp(20px,4vw,26px);border:1px 
         var stack=mq.matches;
         for(var i=0;i<cards.length;i++){
           var c=cards[i];
-          if(!stack||i===cards.length-1){if(c.style.scale)c.style.scale='';if(c.style.filter)c.style.filter='';continue}
+          if(!stack||i===cards.length-1){if(c.style.scale)c.style.scale='';c.style.setProperty('--dk','0');continue}
           var nt=cards[i+1].getBoundingClientRect().top,q=clamp(1-(nt-96)/(innerHeight*.75),0,1);
           c.style.scale=q>.001?(1-.07*q).toFixed(4):'';
-          c.style.filter=q>.001?'brightness('+(1-.4*q).toFixed(3)+')':'';
+          c.style.setProperty('--dk',(q*.55).toFixed(3));
         }
+  
+        /* 3D-композиция в первом экране */
+        var t=now/1000,ps=clamp(y/innerHeight,0,1);
+        if(rotor){
+          sx+=((mxp/innerWidth-.5)-sx)*(1-Math.exp(-dt*3));sy+=((myp/innerHeight-.5)-sy)*(1-Math.exp(-dt*3));
+          if(!dragging){dYaw+=vYaw*dt;vYaw*=Math.exp(-dt*2.5);dYaw*=Math.exp(-dt*.35);dPit*=Math.exp(-dt*.8)}
+          var rxv=58-sy*10+dPit,rzv=-34+sx*22+ps*16+Math.sin(t*.45)*(fine?4:9)+dYaw;
+          rotor.style.transform='rotateX('+rxv.toFixed(2)+'deg) rotateZ('+rzv.toFixed(2)+'deg)';
+          rotor.style.setProperty('--rx',rxv.toFixed(2));rotor.style.setProperty('--rz',rzv.toFixed(2));
+          var spr=1+ps*.4;
+          for(var k=0;k<plates.length;k++)plates[k].style.translate='0 0 '+((1-k)*72*spr+Math.sin(t*1.1+k*1.7)*3).toFixed(1)+'px';
+          for(var l2=0;l2<tags.length;l2++)tags[l2].style.translate='0 -50% '+((1-l2)*72*spr+Math.sin(t*1.1+l2*1.7)*3).toFixed(1)+'px';
+          for(var m=0;m<chips.length;m++)chips[m].style.translate='-50% -50% '+(chips[m].getAttribute('data-z')*(1+ps*.15)+Math.sin(t*1.3+m*1.9)*3).toFixed(1)+'px';
+        }
+        /* переходы между блоками: купол сглаживается, предыдущий блок уходит вглубь */
+        var rb=Math.min(44,Math.max(22,innerWidth*.04));
+        for(var s2=0;s2<overs.length;s2++){
+          var ov=overs[s2],rr=ov.getBoundingClientRect(),q2=clamp(1-rr.top/innerHeight,0,1),qe=clamp(q2*1.6,0,1);
+          var hh=innerWidth/2+(rb-innerWidth/2)*qe,vv=rb+(1-qe)*140;
+          ov.style.borderRadius=hh.toFixed(1)+'px '+hh.toFixed(1)+'px 0 0 / '+vv.toFixed(1)+'px '+vv.toFixed(1)+'px 0 0';
+          if(s2>0){var pw=overs[s2-1].firstElementChild;if(pw){
+            pw.style.transform=q2>.001?'translate3d(0,'+(-q2*50).toFixed(1)+'px,0) scale('+(1-.05*q2).toFixed(4)+')':'';
+            pw.style.opacity=q2>.001?(1-.45*q2).toFixed(3):'';}}
+        }
+        /* 3D-карточки проектов: въезд с наклоном + реакция на курсор */
+        for(var c3=0;c3<cardSt.length;c3++){
+          var st=cardSt[c3],cr=st.el.getBoundingClientRect();
+          st.x+=(st.tx-st.x)*(1-Math.exp(-dt*7));st.y+=(st.ty-st.y)*(1-Math.exp(-dt*7));
+          var qq=clamp((innerHeight-cr.top)/(innerHeight*.65),0,1);qq=1-Math.pow(1-qq,3);
+          var rX=(1-qq)*16-st.y*6,rY=st.x*8;
+          st.el.style.transform=(Math.abs(rX)>.02||Math.abs(rY)>.02)?'perspective(1400px) rotateX('+rX.toFixed(2)+'deg) rotateY('+rY.toFixed(2)+'deg)':'';
+        }
+        /* активная точка навигации */
+        var ai=0;for(var d=0;d<dotEls.length;d++){if(dotEls[d].getBoundingClientRect().top<innerHeight*.5)ai=d}
+        if(ai!==act){act=ai;dots.forEach(function(a,i){a.classList.toggle('on',i===ai)})}
   
         /* огромный логотип в подвале выезжает снизу */
         if(bm&&bw){
