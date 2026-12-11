@@ -299,6 +299,35 @@ dialog{--a:#eee;--on:#0a0a0a}
 .rpl{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);animation:rpl .75s var(--e) forwards;pointer-events:none}
 @keyframes rpl{to{transform:scale(1);opacity:0}}
 .chip:active span{transform:scale(.95)}
+/* v4: мобильные карточки проектов */
+.vis{container-type:inline-size}
+.proj>*{min-width:0}
+@media (max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj .btn{max-width:100%;text-align:center}
+.proj p,.proj li,.quote{overflow-wrap:anywhere}
+.chat{font-size:clamp(10px,3.1cqw,14px)}
+.chat div{padding:2.4cqw 3.4cqw}
+.rd .bw{border-radius:2.4cqw}
+.rd .bt{padding:2cqw 2.4cqw;font-size:2.4cqw;gap:1.2cqw}
+.rd .bt i{width:1.8cqw;height:1.8cqw}
+.rd .bt u{padding:.7cqw 6cqw}
+.rd .bh small{font-size:2.2cqw}
+.rd .bh h4{font-size:5.4cqw;margin:2cqw 0 1.4cqw}
+.rd .bh p{font-size:2.6cqw}
+.rd .bh .bb{font-size:2.4cqw;padding:1.4cqw 3.4cqw;margin-top:3cqw}
+.rd .bg3{gap:1.5cqw}
+.rd .bg3 span{height:9cqw;border-radius:2cqw}
+.rd .pp{width:31cqw;aspect-ratio:9/18;border-radius:5cqw;border-width:1px;padding:7cqw 3cqw 3cqw;gap:1.6cqw;font-size:2.7cqw}
+.rd .pp b{font-size:3.4cqw;margin-bottom:.6cqw}
+.rd .kr{padding:1.8cqw 2cqw;border-radius:2cqw}
+.rd .kr em{width:6.4cqw;height:3.4cqw;flex:none}
+.rd .kr em::after{top:.4cqw;left:.4cqw;width:2.6cqw;height:2.6cqw}
+.rd .kr em.on::after{left:3.4cqw}
+.rd .ok2{padding:1.8cqw;border-radius:2cqw;font-size:2.6cqw}
+.cc .vis{background:#e9e9ec}
+.cc .vis::before{background:radial-gradient(50% 50% at 30% 30%,#fff,transparent 70%),radial-gradient(40% 40% at 80% 80%,rgba(0,0,0,.1),transparent 70%);opacity:1}
+.qs{display:block;width:min(56cqw,260px);height:auto;margin:auto}
+.qr{transform-box:fill-box;transform-origin:center;animation:rot 16s linear infinite}
 </style>
 </head>
 <body>
@@ -372,7 +401,7 @@ dialog{--a:#eee;--on:#0a0a0a}
           <blockquote class="quote">«Проект был выполнен быстро: сложный функционал бота настроен всего за три дня. Вся логика и интеграции работают без сбоев, коммуникация была чёткой и понятной. Полностью доволен результатом и могу смело рекомендовать как надёжного исполнителя».<cite>Родион Олегович <span style="font-weight:400;color:var(--mut)">· заказчик Telegram-бота</span></cite></blockquote></div>
       </article>
       <article class="proj cc">
-        <div class="vis" style="--g1:#fff;--g2:#fff" aria-hidden="true"><span class="qm">?</span></div>
+        <div class="vis" style="--g1:#fff;--g2:#fff" aria-hidden="true"><svg class="qs" viewBox="0 0 200 200"><circle class="qr" cx="100" cy="100" r="88" fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-dasharray="1.5 9" stroke-linecap="round"/><text x="100" y="100" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial Black,sans-serif" font-weight="600" font-size="104" fill="#0a0a0a">?</text></svg></div>
         <div><span class="pn">03</span>
           <h3>Здесь может быть ваш проект</h3>
           <p>Опишите задачу в двух словах — предложим формат, сроки и стоимость.</p>
